@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP Gimnaziul „Ion Luca Caragiale”</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#0a2a6a; --brand-2:#6b3df1; --text:#0e1528; --muted:#6b7280;
+      --card:#ffffff; --ring:0 10px 30px rgba(10,42,106,.18);
+      --grad:linear-gradient(90deg,#3a67f6,#8a3ffc);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f6f7fb;color:var(--text)}
+    a{color:inherit}
+
+    /* ===== header ===== */
+    .site-header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#0a2a6a,#143c8f);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+    .nav-wrap{max-width:1200px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:24px}
+    .site-brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff}
+    .brand-txt h1{margin:0;font-size:18px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
+    .brand-txt p{margin:0;opacity:.9;font-size:12px}
+    .main-nav{margin-left:auto}
+    .main-nav>ul{display:flex;list-style:none;gap:22px;margin:0;padding:0}
+    .main-nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:12px;font-weight:700}
+    .main-nav a:hover{background:rgba(255,255,255,.12)}
+    .has-sub{position:relative}
+    .sub{position:absolute;left:0;top:100%;margin-top:8px;background:#fff;color:var(--text);
+         border-radius:14px;padding:10px;box-shadow:var(--ring);opacity:0;transform:translateY(6px);
+         transition:.2s ease;pointer-events:none;min-width:220px}
+    .has-sub:hover .sub{opacity:1;transform:translateY(0);pointer-events:auto}
+    .sub a{color:var(--text);display:block;padding:10px 12px;border-radius:10px;font-weight:600}
+    .sub a:hover{background:#f0f4ff}
+
+    /* ===== hero (mai scund, nu mai calcă peste conținut) ===== */
+    .hero{position:relative;background:#0b1022}
+    .slides{position:relative;height:520px;min-height:380px} /* <- dacă vrei și mai mic, pune 460px */
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none;display:grid;place-items:center}
+    .slide.is-active{opacity:1;pointer-events:auto;z-index:1}
+    .slide::before{content:"";position:absolute;inset:0;background:var(--bg-url) center/cover no-repeat;
+                   transform:scale(1.08);transition:transform 8s ease}
+    .slide.is-active::before{transform:scale(1)}
+    .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,12,30,.45),rgba(6,12,30,.35))}
+    .slide-content{position:relative;z-index:2;color:#fff;text-align:center;max-width:900px;padding:0 18px}
+    .slide-content h2{margin:0 0 8px;font-weight:900;font-size:clamp(26px,4vw,40px);text-shadow:0 10px 24px rgba(0,0,0,.35)}
+    .slide-content p{margin:0 0 18px;opacity:.95}
+    .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-block;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none;
+         border:2px solid rgba(255,255,255,.45);color:#fff;backdrop-filter:saturate(140%) blur(2px)}
+    .btn.primary{background:var(--grad);border-color:transparent}
+    .btn.ghost:hover{background:rgba(255,255,255,.15)}
+    .nav-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;
+               border:0;cursor:pointer;background:rgba(255,255,255,.85);color:#222;font-size:18px;box-shadow:var(--ring)}
+    .nav-arrow:hover{background:#fff}
+    .prev{left:16px}.next{right:16px}
+    .dots{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:3;display:flex;gap:8px}
+    .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55)}
+    .dot.is-active{background:#fff}
+    /* spațiu sub slider ca să nu atingă cardurile */
+    .hero{margin-bottom:22px}
+
+    /* ===== cards ===== */
+    .container{max-width:1200px;margin:0 auto;padding:0 18px}
+    .cards-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 auto 24px}
+    .card-link{background:#fff;border-radius:18px;padding:22px;text-decoration:none;color:var(--text);
+               box-shadow:var(--ring);border:1px solid #eef2ff;transition:transform .18s,box-shadow .18s}
+    .card-link:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(58,103,246,.15)}
+    .card-link h3{margin:0 0 6px;font-size:18px}
+    .card-link p{margin:0;color:var(--muted)}
+
+    /* ===== about ===== */
+    .about{padding:28px 0 42px}
+    .about h2{font-size:28px;margin:10px 0 18px}
+    .about-grid{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+    .about-card{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:var(--ring);border:1px solid #eef2ff}
+    .about-card h3{margin:0 0 10px}
+    .list{margin:10px 0 0 18px}
+    .list li{margin:6px 0}
+
+    /* ===== contact ===== */
+    .contact-section{padding:30px 0 60px}
+    .contact-section h2{text-align:center;font-size:28px;margin:0 0 16px}
+    .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .contact-card{background:#fff;border-radius:16px;padding:20px;box-shadow:var(--ring);border:1px solid #eef2ff}
+    .contact-card h4{margin:0 0 8px}
+    .contact-card a{color:#2157ff;font-weight:700;text-decoration:none}
+    .contact-card a:hover{text-decoration:underline}
+
+    .site-footer{background:#0a2a6a;color:#c8d6ff;text-align:center;padding:20px;font-size:14px}
+
+    @media (max-width:1000px){
+      .cards-row{grid-template-columns:1fr;margin:0 18px 22px}
+      .about-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:640px){
+      .slides{height:440px;min-height:360px}
+      .contact-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Bara sus ===== -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <div class="site-brand">
+        <img src="images/logo.png" alt="Sigla gimnaziului" class="logo">
+        <div class="brand-txt">
+          <h1>IP Gimnaziul „Ion Luca Caragiale”</h1>
+          <p>Educație • Comunitate • Viitor</p>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <ul>
+          <li class="has-sub">
+            <a href="index.html" class="active">Acasă</a>
+            <ul class="sub">
+              <li><a href="profesori.html">Profesori</a></li>
+              <li><a href="elevi.html">Elevi</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <a href="orar.html">Orar</a>
+            <ul class="sub">
+              <li><a href="calendar.html">Calendar școlar</a></li>
+            </ul>
+          </li>
+          <li><a href="evenimente.html">Evenimente</a></li>
+          <li><a href="anunturi.html">Anunțuri</a></li> <!-- Contacte scos din meniu -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="slides" id="slides">
+      <div class="slide is-active" style="--bg-url:url('images/hero1.jpg')">
+        <div class="mask"></div>
+        <div class="slide-content">
+          <h2>Bine ați venit la gimnaziul nostru!</h2>
+          <p>O școală deschisă, inovatoare și prietenoasă cu elevii.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="orar.html">Vezi orarul</a>
+            <a class="btn ghost" href="#contacte">Contactează-ne</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" style="--bg-url:url('images/hero2.jpg')">
+        <div class="mask"></div>
+        <div class="slide-content">
+          <h2>Comunitate unită • Valori solide</h2>
+          <p>Respect • Integritate • Perseverență • Colaborare • Excelență</p>
+          <div class="cta-row">
+            <a class="btn primary" href="profesori.html">Cunoaște profesorii</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" style="--bg-url:url('images/hero3.jpg')">
+        <div class="mask"></div>
+        <div class="slide-content">
+          <h2>Activități și evenimente</h2>
+          <p>Urmărește noutățile și reușitele elevilor noștri.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="evenimente.html">Vezi evenimente</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="nav-arrow prev" aria-label="Înapoi" id="prev">❮</button>
+    <button class="nav-arrow next" aria-label="Înainte" id="next">❯</button>
+    <div class="dots" id="dots" aria-label="Navigare slide"></div>
+  </section>
+
+  <!-- ===== Carduri ===== -->
+  <section class="cards-row container">
+    <a class="card-link" href="profesori.html">
+      <h3>Profesori</h3>
+      <p>Echipa noastră de cadre didactice dedicate.</p>
+    </a>
+    <a class="card-link" href="elevi.html">
+      <h3>Elevi</h3>
+      <p>Activități, realizări și comunitatea elevilor.</p>
+    </a>
+    <a class="card-link" href="orar.html">
+      <h3>Orar</h3>
+      <p>Vezi orarul pe clase și orarul sunetelor.</p>
+    </a>
+  </section>
+
+  <!-- ===== Despre școală ===== -->
+  <section class="about container">
+    <h2>Despre școală</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Misiunea noastră</h3>
+        <p>Gimnaziul „Ion Luca Caragiale”, satul Doina, r. Cahul – o comunitate educațională în care fiecare copil are șansa să se dezvolte prin educație de calitate, respect și colaborare.</p>
+      </div>
+      <div class="about-card">
+        <h3>Viziune</h3>
+        <p>O școală deschisă, incluzivă și inovatoare, conectată la nevoile comunității și la valorile europene.</p>
+      </div>
+      <div class="about-card">
+        <h3>Valori</h3>
+        <ul class="list">
+          <li>Respect & Integritate</li>
+          <li>Perseverență & Excelență</li>
+          <li>Colaborare & Responsabilitate</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <h3>Obiective</h3>
+        <ul class="list">
+          <li>Mediu sigur și prietenos pentru elevi.</li>
+          <li>Spirit civic și cultură digitală.</li>
+          <li>Performanțe prin învățare activă.</li>
+          <li>Parteneriat școală–familie–comunitate.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contacte (pe prima pagină, nu în meniu) ===== -->
+  <section id="contacte" class="contact-section">
+    <div class="container">
+      <h2>Contacte</h2>
+      <div class="contact-grid">
+        <div class="contact-card"><h4>Adresa</h4><p>Satul Doina, r. Cahul</p></div>
+        <div class="contact-card"><h4>Telefon</h4><p><a href="tel:+37327375231">0273 75 231</a></p></div>
+        <div class="contact-card"><h4>Email</h4><p><a href="mailto:gimnaziudoina@gmail.com">gimnaziudoina@gmail.com</a></p></div>
+        <div class="contact-card"><h4>Facebook</h4><p><a target="_blank" rel="noopener" href="https://www.facebook.com/share/1AJjurG14k/?mibextid=wwXIfr">Pagina noastră</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">©️ 2025 IP Gimnaziul „Ion Luca Caragiale” — Satul Doina, r. Cahul</footer>
+
+  <!-- ===== Slider JS ===== -->
+  <script>
+    (function(){
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dotsWrap = document.getElementById('dots');
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      let i = 0, timer;
+
+      slides.forEach((_, idx)=>{
+        const d=document.createElement('div');
+        d.className='dot'+(idx===0?' is-active':'');
+        d.addEventListener('click', ()=>go(idx,true));
+        dotsWrap.appendChild(d);
+      });
+      const dots = Array.from(document.querySelectorAll('.dot'));
+
+      function go(to, manual){
+        slides[i].classList.remove('is-active');
+        dots[i].classList.remove('is-active');
+        i = (to+slides.length)%slides.length;
+        slides[i].classList.add('is-active');
+        dots[i].classList.add('is-active');
+        if(manual){ restart(); }
+      }
+      function nextSlide(){ go(i+1); }
+      function prevSlide(){ go(i-1,true); }
+
+      function restart(){ clearInterval(timer); timer=setInterval(nextSlide, 6000); }
+
+      prev.addEventListener('click', prevSlide);
+      next.addEventListener('click', ()=>go(i+1,true));
+
+      timer=setInterval(nextSlide, 6000);
+    })();
+  </script>
+</body>
+</html>

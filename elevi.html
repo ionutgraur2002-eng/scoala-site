@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elevi premiați — IP Gimnaziul „Ion Luca Caragiale”</title>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Stil local pentru pagină (nu atinge restul site-ului) -->
+  <style>
+    .page-hero.small{
+      position:relative; min-height:32vh; display:grid; place-items:center;
+      background: radial-gradient(1000px 400px at 50% -20%, #4663d6 0%, #2a3e91 35%, #162a6b 100%);
+      color:#fff; overflow:hidden;
+    }
+    .page-hero.small .hero-inner{position:relative;text-align:center;padding:2rem}
+    .page-hero.small h1{margin:0 0 .25rem; font-size:clamp(1.6rem,2.5vw,2.2rem)}
+    .page-hero.small p{margin:0; opacity:.95}
+
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0}
+    .pill{border:1px solid rgba(0,0,0,.08);padding:8px 14px;border-radius:999px;background:#fff;cursor:pointer;font-weight:600}
+    .pill.active{background:#e9efff;border-color:#bcd0ff;color:#133c8b}
+    .search{flex:1;min-width:240px}
+    .search input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,.12);font-size:16px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:40px}
+    .e-card{
+      background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px;overflow:hidden;
+      box-shadow:0 8px 22px rgba(0,0,0,.06);transition:transform .18s,box-shadow .18s;
+      display:flex;flex-direction:column
+    }
+    .e-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.1)}
+    .e-card img{width:100%;height:200px;object-fit:cover;background:#eef3ff}
+    .e-body{padding:14px}
+    .e-name{margin:.3rem 0 .2rem;font-weight:800;color:#1c2a55;font-size:1.05rem}
+    .e-meta{margin:0 0 .4rem;color:#4b5563;font-size:.92rem}
+    .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .badge{font-size:.8rem;padding:.22rem .5rem;border-radius:999px}
+    .b-gold{background:#fff6cf;color:#8a6b00;border:1px solid #e7d27a}     /* 🥇 */
+    .b-silver{background:#f3f5f7;color:#475569;border:1px solid #cbd5e1}   /* 🥈 */
+    .b-bronze{background:#ffeade;color:#7a3d21;border:1px solid #f3c5b1}   /* 🥉 */
+    .b-olimp{background:#ecf5ff;color:#0a56c2;border:1px solid #bfd7ff}
+    .b-sport{background:#eaf8ef;color:#1d7a49;border:1px solid #bfe6cf}
+    .b-arta{background:#f3ecff;color:#6a27c9;border:1px solid #decdfb}
+    .b-proiect{background:#fff5e6;color:#b25c00;border:1px solid #ffd7a8}
+
+    .empty{opacity:.65;text-align:center;padding:36px 0}
+  </style>
+</head>
+<body>
+
+  <!-- Header cu meniu (același stil) -->
+  <header class="site-header">
+    <div class="site-brand">
+      <img src="images/logo.png" alt="Sigla gimnaziului" class="logo"/>
+      <div>
+        <h1>IP Gimnaziul „Ion Luca Caragiale”</h1>
+        <p>Educație • Comunitate • Viitor</p>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <ul>
+        <li class="has-sub">
+          <a href="index.html">Acasă</a>
+          <ul class="sub">
+            <li><a href="profesori.html">Profesori</a></li>
+            <li><a class="active" href="elevi.html">Elevi</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="orar.html">Orar</a>
+          <ul class="sub">
+            <li><a href="calendar.html">Calendar școlar</a></li>
+          </ul>
+        </li>
+        <li><a href="evenimente.html">Evenimente</a></li>
+        <li><a href="anunturi.html">Anunțuri</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero compact -->
+  <section class="page-hero small">
+    <div class="hero-inner">
+      <h1>Elevi premiați</h1>
+      <p>Performanțe la olimpiade, sport, artă și proiecte școlare.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Căutare + filtre -->
+    <div class="toolbar">
+      <div class="search">
+        <input id="q" type="search" placeholder="Caută elev (ex: „Ana”, „matematică”, „sport”)…">
+      </div>
+      <button class="pill active" data-filter="all">Toți</button>
+      <button class="pill" data-filter="olimpiade">Olimpiade</button>
+      <button class="pill" data-filter="sport">Sport</button>
+      <button class="pill" data-filter="arta">Artă</button>
+      <button class="pill" data-filter="proiecte">Proiecte</button>
+    </div>
+
+    <!-- Grid elevi (exemple, adaugi oricâți) -->
+    <section id="list" class="grid">
+      <article class="e-card" data-tags="olimpiade,matematică,🥇">
+        <img src="images/elev-ana-popescu.jpg" alt="Ana Popescu">
+        <div class="e-body">
+          <h3 class="e-name">Ana Popescu</h3>
+          <p class="e-meta">Olimpiada de matematică — Locul I</p>
+          <div class="badges">
+            <span class="badge b-gold">🥇 Locul I</span>
+            <span class="badge b-olimp">Olimpiade</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="e-card" data-tags="olimpiade,limba română,🥈">
+        <img src="images/elev-mihai-stoica.jpg" alt="Mihai Stoica">
+        <div class="e-body">
+          <h3 class="e-name">Mihai Stoica</h3>
+          <p class="e-meta">Olimpiada de limba română — Locul II</p>
+          <div class="badges">
+            <span class="badge b-silver">🥈 Locul II</span>
+            <span class="badge b-olimp">Olimpiade</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="e-card" data-tags="sport,atletism,🥇">
+        <img src="images/elev-elena-dumitru.jpg" alt="Elena Dumitru">
+        <div class="e-body">
+          <h3 class="e-name">Elena Dumitru</h3>
+          <p class="e-meta">Atletism — Cros școlar — Locul I</p>
+          <div class="badges">
+            <span class="badge b-gold">🥇 Locul I</span>
+            <span class="badge b-sport">Sport</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="e-card" data-tags="arta,pictură,🥉">
+        <img src="images/elev-raul-ionescu.jpg" alt="Răzvan Ionescu">
+        <div class="e-body">
+          <h3 class="e-name">Răzvan Ionescu</h3>
+          <p class="e-meta">Concurs de pictură „Culorile toamnei” — Locul III</p>
+          <div class="badges">
+            <span class="badge b-bronze">🥉 Locul III</span>
+            <span class="badge b-arta">Artă</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="e-card" data-tags="proiecte,robotică,mențiune">
+        <img src="images/elev-ioana-marin.jpg" alt="Ioana Marin">
+        <div class="e-body">
+          <h3 class="e-name">Ioana Marin</h3>
+          <p class="e-meta">Proiect de robotică — Mențiune</p>
+          <div class="badges">
+            <span class="badge b-proiect">Proiecte</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Adaugă carduri noi duplicitând modelul de mai sus -->
+    </section>
+
+    <p id="empty" class="empty" hidden>Nu am găsit rezultate pentru filtrul/căutarea curentă.</p>
+  </main>
+
+  <footer class="site-footer">
+    ©️ 2025 IP Gimnaziul „Ion Luca Caragiale” — Satul Doina, r. Cahul
+  </footer>
+
+  <!-- Script mic pentru filtre + căutare -->
+  <script>
+    const pills=[...document.querySelectorAll('.pill')];
+    const cards=[...document.querySelectorAll('.e-card')];
+    const q=document.getElementById('q');
+    const empty=document.getElementById('empty');
+    let current='all';
+
+    function apply(){
+      const term=(q.value||'').toLowerCase().trim();
+      let shown=0;
+      cards.forEach(card=>{
+        const tags=(card.dataset.tags||'').toLowerCase();
+        const text=card.innerText.toLowerCase();
+        const okFilter= current==='all' || tags.includes(current);
+        const okSearch= !term || text.includes(term);
+        const show= okFilter && okSearch;
+        card.style.display = show ? 'flex' : 'none';
+        if(show) shown++;
+      });
+      empty.hidden = shown>0;
+    }
+
+    pills.forEach(p=>{
+      p.addEventListener('click',()=>{
+        pills.forEach(x=>x.classList.remove('active'));
+        p.classList.add('active');
+        current = p.dataset.filter;
+        apply();
+      });
+    });
+    q.addEventListener('input', apply);
+    apply();
+  </script>
+</body>
+</html>

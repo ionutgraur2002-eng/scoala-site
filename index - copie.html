@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP Gimnaziul „Ion Luca Caragiale”</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-brand">
+    <img src="images/logo.png" alt="Sigla gimnaziului" class="logo">
+    <div>
+      <h1 data-lang="title">IP Gimnaziul „Ion Luca Caragiale”</h1>
+      <p data-lang="subtitle">Educație • Comunitate • Viitor</p>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <ul>
+      <li class="has-sub">
+        <a href="index.html" class="active" data-lang="home">Acasă</a>
+        <ul class="sub">
+          <li><a href="profesori.html" data-lang="teachers">Profesori</a></li>
+          <li><a href="elevi.html" data-lang="students">Elevi</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="orar.html" data-lang="schedule">Orar</a>
+        <ul class="sub">
+          <li><a href="calendar.html" data-lang="calendar">Calendar școlar</a></li>
+        </ul>
+      </li>
+      <li><a href="evenimente.html" data-lang="events">Evenimente</a></li>
+      <li><a href="#anunturi" data-lang="announcements">Anunțuri</a></li>
+    </ul>
+  </nav>
+
+  <div class="lang-switch">
+    <button onclick="setLanguage('ro')">RO</button>
+    <button onclick="setLanguage('ru')">RU</button>
+  </div>
+</header>
+
+<section class="hero-slider">
+  <div class="slides">
+    <div class="slide is-active" style="--bg:url('images/hero1.jpg')">
+      <div class="mask"></div>
+      <div class="slide-content">
+        <h2 data-lang="welcome1">Bine ați venit la gimnaziul nostru!</h2>
+        <p data-lang="welcome1p">O școală deschisă, inovatoare și prietenoasă cu elevii.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="orar.html" data-lang="btn_schedule">Vezi orarul</a>
+          <a class="btn ghost" href="#anunturi" data-lang="btn_contact">Contactează-ne</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" style="--bg:url('images/hero2.jpg')">
+      <div class="mask"></div>
+      <div class="slide-content">
+        <h2 data-lang="welcome2">Comunitate unită • Valori solide</h2>
+        <p data-lang="welcome2p">Respect • Integritate • Perseverență • Colaborare • Excelență</p>
+        <div class="cta-row">
+          <a class="btn primary" href="profesori.html" data-lang="btn_teachers">Cunoaște profesorii</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="nav-arrow prev">❮</button>
+  <button class="nav-arrow next">❯</button>
+  <div class="dots"></div>
+</section>
+
+<section id="anunturi" class="announcements-section">
+  <div class="container">
+    <h2 data-lang="announcements">Anunțuri</h2>
+    <div class="announcement-card">
+      <h3 data-lang="announcement1">Începerea anului școlar 2025-2026</h3>
+      <p data-lang="announcement1p">Elevii sunt așteptați cu drag pe 1 septembrie pentru festivitatea de deschidere!</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  © 2025 IP Gimnaziul „Ion Luca Caragiale” — Satul Doina, r. Cahul
+</footer>
+
+</body>
+</html>

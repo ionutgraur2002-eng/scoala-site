@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calendar școlar 2025–2026 • IP Gimnaziul „Ion Luca Caragiale”</title>
+
+  <!-- Stil local, discret, în stilul site-ului tău -->
+  <style>
+    :root{
+      --blue-900:#0e3a66;
+      --blue-700:#1a4f8a;
+      --blue-500:#2f6fc3;
+      --indigo:#6c3ad6;
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#1d2433;
+      --muted:#5c6b80;
+      --radius:18px;
+      --shadow:0 10px 28px rgba(14,58,102,.14);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0; background:var(--bg); color:var(--text);
+      font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    }
+
+    /* Bara de sus – simplă, identică ca look&feel */
+    .brandbar{
+      background:linear-gradient(90deg, var(--blue-900), var(--blue-700));
+      color:#fff;
+    }
+    .nav{
+      max-width:1100px; margin:0 auto; padding:14px 18px;
+      display:flex; align-items:center; gap:22px; flex-wrap:wrap;
+    }
+    .logo-dot{width:36px;height:36px;border-radius:50%;background:#fff1;display:inline-block;border:2px solid #fff3}
+    .school{
+      font-weight:700; font-size:20px;
+    }
+    .tagline{font-size:13px; opacity:.8}
+    .spacer{flex:1}
+    .menu a{
+      color:#fff; text-decoration:none; font-weight:600; padding:8px 12px; border-radius:12px;
+    }
+    .menu a:hover{background:#ffffff22}
+
+    /* Hero */
+    .hero{
+      background:linear-gradient(90deg, var(--blue-500), var(--indigo));
+      color:#fff; margin:28px auto 18px; max-width:1100px;
+      border-radius:var(--radius); padding:34px 28px; box-shadow:var(--shadow);
+    }
+    .hero h1{margin:0 0 6px; font-size:clamp(24px,4vw,34px); letter-spacing:.3px}
+    .hero p{margin:0; opacity:.95}
+
+    /* Conținut */
+    .container{max-width:1100px; margin:0 auto; padding:0 18px 60px}
+    .grid{
+      display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:22px 0 30px;
+    }
+    @media (max-width:900px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      background:var(--card); border-radius:var(--radius);
+      box-shadow:var(--shadow); padding:20px 22px;
+    }
+    h2.section-title{margin:4px 0 14px; font-size:22px}
+    h3{margin:12px 0 8px; font-size:18px}
+    .muted{color:var(--muted)}
+    .list{margin:8px 0 0; padding-left:20px}
+    .chip{
+      display:inline-block; font-size:12px; font-weight:700;
+      color:#fff; background:var(--blue-500); border-radius:999px;
+      padding:6px 10px; margin-right:8px;
+    }
+
+    /* Imagine calendar */
+    .calendar-img{
+      width:100%; height:auto; display:block;
+      border-radius:14px; box-shadow:var(--shadow); background:#fff;
+    }
+    .img-wrap{overflow:hidden}
+
+    /* Breadcrumb mic */
+    .crumbs{max-width:1100px; margin:6px auto 0; padding:0 18px; font-size:13px}
+    .crumbs a{color:var(--blue-700); text-decoration:none}
+    .crumbs span{opacity:.6}
+  </style>
+</head>
+<body>
+
+  <!-- BARĂ SUS -->
+  <div class="brandbar">
+    <div class="nav">
+      <span class="logo-dot" aria-hidden="true"></span>
+      <div>
+        <div class="school">IP Gimnaziul „Ion Luca Caragiale”</div>
+        <div class="tagline">Educație • Comunitate • Viitor</div>
+      </div>
+      <div class="spacer"></div>
+      <nav class="menu">
+        <a href="index.html">Acasă</a>
+        <a href="orar.html">Orar</a>
+        <a href="calendar.html" style="background:#ffffff22">Calendar școlar</a>
+        <a href="anunturi.html">Anunțuri</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- breadcrumb mic -->
+  <div class="crumbs">
+    <a href="index.html">Acasă</a> <span>›</span>
+    <a href="orar.html">Orar</a> <span>›</span>
+    Calendar școlar 2025–2026
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Calendar școlar 2025–2026</h1>
+    <p>Structura anului de studii, perioadele semestrelor și vacanțele – prezentate clar, în stilul site-ului nostru.</p>
+  </section>
+
+  <main class="container">
+
+    <!-- două carduri: structură & vacanțe -->
+    <div class="grid">
+      <section class="card">
+        <h2 class="section-title">Structura anului</h2>
+
+        <div class="chip">Semestrul I</div>
+        <p class="muted">1 septembrie — 24 decembrie 2025</p>
+
+        <div class="chip" style="background:var(--indigo)">Semestrul II</div>
+        <p class="muted">9 ianuarie — 29 mai 2026</p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Vacanțe</h2>
+        <ul class="list">
+          <li><strong>Toamnă:</strong> 27 octombrie — 2 noiembrie 2025</li>
+          <li><strong>Iarnă:</strong> 25 decembrie 2025 — 8 ianuarie 2026</li>
+          <li><strong>Primăvară:</strong> 5 — 8 martie 2026</li>
+          <li><strong>Paște:</strong> 11 — 20 aprilie 2026</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- imaginea mare cu calendarul (responsivă) -->
+    <section class="card img-wrap">
+      <img class="calendar-img"
+           src="images/calendar-2025-2026.jpg"
+           alt="Calendarul anului de studii 2025–2026 – luni, vacanțe și perioadele semestrelor" />
+    </section>
+
+  </main>
+</body>
+</html>

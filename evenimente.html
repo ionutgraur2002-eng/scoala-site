@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evenimente — IP Gimnaziul „Ion Luca Caragiale”</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .page-hero.small{
+      position: relative; min-height: 38vh; display: grid; place-items: center;
+      background: var(--heroBg, radial-gradient(1200px 400px at 50% -20%, #4663d6 0%, #2a3e91 35%, #162a6b 100%));
+      color: #fff; overflow: hidden;
+    }
+    .page-hero.small::before{
+      content:""; position:absolute; inset:0;
+      background: var(--bg, none); background-size:cover; background-position:center;
+      filter: brightness(0.6) saturate(1.1); opacity: .35;
+    }
+    .page-hero.small .hero-inner{ position:relative; text-align:center; padding: 2rem; }
+    .page-hero.small h1{ margin:0 0 .25rem; font-size: clamp(1.6rem, 2.5vw, 2.2rem); }
+    .page-hero.small p{ margin:0; opacity:.95 }
+
+    .events-wrap{ padding: 2.5rem 1rem; }
+    .events-grid{ max-width: 1100px; margin: 0 auto; display:grid; gap:1.25rem; }
+
+    .event-card{
+      background:#fff; border-radius: 16px; padding: 1.25rem 1.25rem 1.1rem;
+      box-shadow: 0 12px 32px rgba(18,25,97,.08), 0 2px 6px rgba(18,25,97,.06);
+      border: 1px solid rgba(15,36,84,.06);
+    }
+    .event-head{ display:flex; align-items:center; gap: .75rem; margin-bottom:.5rem; }
+    .event-date{
+      font-weight:700; min-width: 170px; text-align:center; padding:.4rem .75rem;
+      border-radius: 999px; color:#0e2868; background: linear-gradient(180deg,#eaf1ff, #dfe9ff);
+      border:1px solid rgba(14,40,104,.15);
+    }
+    .event-title{ margin:0; font-size:clamp(1.15rem,2.2vw,1.5rem); }
+    .event-body p{ margin:.5rem 0 0; color:#334; line-height:1.6; }
+    .event-tags{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.8rem; }
+    .tag{
+      font-size:.85rem; padding:.25rem .6rem; border-radius:999px; 
+      background: #f1f5ff; color:#28429c; border:1px solid rgba(40,66,156,.15);
+    }
+    .event-cta{ display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem }
+    .btn.solid{
+      background: linear-gradient(90deg,#5a63ff,#8b54ff); color:#fff; padding:.6rem 1rem; 
+      border-radius:999px; display:inline-block; font-weight:600;
+      box-shadow:0 6px 20px rgba(75,70,180,.25); border: 0;
+      text-decoration:none;
+    }
+    .btn.light{
+      color:#0e2868; background:#eef3ff; border:1px solid rgba(14,40,104,.18);
+      padding:.6rem 1rem; border-radius:999px; font-weight:600; display:inline-block;
+      text-decoration:none;
+    }
+    @media (min-width: 900px){
+      .events-grid{ grid-template-columns: 1fr 1fr; }
+      .event-card{ grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-brand">
+    <img src="images/logo.png" alt="Sigla gimnaziului" class="logo" />
+    <div>
+      <h1>IP Gimnaziul „Ion Luca Caragiale”</h1>
+      <p>Educație • Comunitate • Viitor</p>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <ul>
+      <li class="has-sub">
+        <a href="index.html">Acasă</a>
+        <ul class="sub">
+          <li><a href="profesori.html">Profesori</a></li>
+          <li><a href="elevi.html">Elevi</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="orar.html">Orar</a>
+        <ul class="sub">
+          <li><a href="calendar.html">Calendar școlar</a></li>
+        </ul>
+      </li>
+      <li><a class="active" href="evenimente.html">Evenimente</a></li>
+      <li><a href="anunturi.html">Anunțuri</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero small" style="--bg:url('images/hero-events.jpg')">
+  <div class="hero-inner">
+    <h1>Evenimente</h1>
+    <p>Noutăți și momente importante din viața școlii.</p>
+  </div>
+</section>
+
+<main class="events-wrap">
+  <div class="events-grid">
+    <article class="event-card">
+      <div class="event-head">
+        <div class="event-date">1 septembrie 2025</div>
+        <h2 class="event-title">Începerea anului școlar 2025–2026</h2>
+      </div>
+
+      <div class="event-body">
+        <p>
+          Cu emoție și entuziasm, gimnaziul nostru a dat start unui nou an școlar.
+          Curtea școlii a fost plină de zâmbete, flori și speranțe, marcând începutul unei
+          frumoase călătorii pentru elevi și profesori.
+        </p>
+        <p>
+          Le dorim tuturor multă inspirație, perseverență și curaj în descoperirea cunoașterii!
+          Împreună vom construi amintiri și reușite de neuitat.
+        </p>
+
+        <div class="event-tags">
+          <span class="tag">#Start2025</span>
+          <span class="tag">#Educație</span>
+          <span class="tag">#Comunitate</span>
+        </div>
+
+        <div class="event-cta">
+          <a class="btn solid" href="orar.html">Vezi orarul pe clase</a>
+          <a class="btn light" href="anunturi.html">Vezi anunțurile</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  ©️ 2025 IP Gimnaziul „Ion Luca Caragiale” — Satul Doina, r. Cahul
+</footer>
+</body>
+</html>

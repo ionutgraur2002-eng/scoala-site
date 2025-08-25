@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP Gimnaziul „Ion Luca Caragiale”</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ======= Bara sus (logo + meniu) ======= -->
+<header class="site-header">
+  <div class="site-brand">
+    <img src="images/logo.png" alt="Sigla gimnaziului" class="logo">
+    <div>
+      <h1>IP Gimnaziul „Ion Luca Caragiale”</h1>
+      <p>Educație • Comunitate • Viitor</p>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <ul>
+      <li class="has-sub">
+        <a href="index.html" class="active">Acasă</a>
+        <ul class="sub">
+          <li><a href="profesori.html">Profesori</a></li>
+          <li><a href="elevi.html">Elevi</a></li>
+        </ul>
+      </li>
+
+      <li class="has-sub">
+        <a href="orar.html">Orar</a>
+        <ul class="sub">
+          <li><a href="calendar.html">Calendar școlar</a></li>
+        </ul>
+      </li>
+
+      <li><a href="evenimente.html">Evenimente</a></li>
+      <li><a href="#contacte">Contacte</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ======= HERO SLIDER ======= -->
+<section class="hero-slider">
+  <div class="slides">
+    <!-- Slide 1 -->
+    <div class="slide is-active" style="--bg:url('images/hero1.jpg')">
+      <div class="mask"></div>
+      <div class="slide-content">
+        <h2>Bine ați venit la gimnaziul nostru!</h2>
+        <p>O școală deschisă, inovatoare și prietenoasă cu elevii.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="orar.html">Vezi orarul</a>
+          <a class="btn ghost" href="#contacte">Contactează-ne</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" style="--bg:url('images/hero2.jpg')">
+      <div class="mask"></div>
+      <div class="slide-content">
+        <h2>Comunitate unită • Valori solide</h2>
+        <p>Respect • Integritate • Perseverență • Colaborare • Excelență</p>
+        <div class="cta-row">
+          <a class="btn primary" href="profesori.html">Cunoaște profesorii</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" style="--bg:url('images/hero3.jpg')">
+      <div class="mask"></div>
+      <div class="slide-content">
+        <h2>Activități și evenimente</h2>
+        <p>Urmărește noutățile și reușitele elevilor noștri.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="evenimente.html">Vezi evenimente</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Butoane + indicatori -->
+  <button class="nav-arrow prev" aria-label="Înapoi">❮</button>
+  <button class="nav-arrow next" aria-label="Înainte">❯</button>
+  <div class="dots" aria-label="Navigare slide"></div>
+</section>
+
+<!-- ======= 3 carduri scurte (link-uri utile) ======= -->
+<section class="cards-row container">
+  <a class="card-link" href="profesori.html">
+    <h3>Profesori</h3>
+    <p>Echipa noastră de cadre didactice dedicate.</p>
+  </a>
+  <a class="card-link" href="elevi.html">
+    <h3>Elevi</h3>
+    <p>Activități, realizări și comunitatea elevilor.</p>
+  </a>
+  <a class="card-link" href="orar.html">
+    <h3>Orar</h3>
+    <p>Vezi orarul pe clase și orarul sunetelor.</p>
+  </a>
+</section>
+
+<!-- ======= Contacte ======= -->
+<section id="contacte" class="contact-section">
+  <div class="container">
+    <h2>Contacte</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h4>Adresa</h4>
+        <p>Satul Doina, r. Cahul</p>
+      </div>
+      <div class="contact-card">
+        <h4>Telefon</h4>
+        <p><a href="tel:+37327375231">0273 75 231</a></p>
+      </div>
+      <div class="contact-card">
+        <h4>Email</h4>
+        <p><a href="mailto:gimnaziudoina@gmail.com">gimnaziudoina@gmail.com</a></p>
+      </div>
+      <div class="contact-card">
+        <h4>Facebook</h4>
+        <p><a target="_blank" rel="noopener" href="https://www.facebook.com/share/1AJjurG14k/?mibextid=wwXIfr">Pagina noastră</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  ©️ 2025 IP Gimnaziul „Ion Luca Caragiale” — Satul Doina, r. Cahul
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

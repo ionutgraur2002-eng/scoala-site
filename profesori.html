@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profesori — IP Gimnaziul „Ion Luca Caragiale”</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .page-hero.small {
+      position: relative;
+      min-height: 32vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(1000px 400px at 50% -20%, #4663d6 0%, #2a3e91 35%, #162a6b 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+    .page-hero.small .hero-inner { position:relative; text-align:center; padding: 2rem; }
+    .page-hero.small h1 { margin:0 0 .25rem; font-size: clamp(1.6rem, 2.5vw, 2.2rem); }
+    .page-hero.small p { margin:0; opacity:.95 }
+
+    .profesori-grid {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      padding: 0 1rem;
+    }
+
+    .prof-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.08);
+      overflow: hidden;
+      text-align: center;
+      transition: transform .2s ease;
+    }
+    .prof-card:hover { transform: translateY(-6px); }
+    .prof-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+    .prof-card h3 {
+      margin: .8rem 0 .3rem;
+      font-size: 1.1rem;
+      color: #1c2a55;
+    }
+    .prof-card p {
+      margin: 0 0 1rem;
+      font-size: .95rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-brand">
+    <img src="images/logo.png" alt="Sigla gimnaziului" class="logo" />
+    <div>
+      <h1>IP Gimnaziul „Ion Luca Caragiale”</h1>
+      <p>Educație • Comunitate • Viitor</p>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <ul>
+      <li class="has-sub">
+        <a href="index.html">Acasă</a>
+        <ul class="sub">
+          <li><a href="profesori.html" class="active">Profesori</a></li>
+          <li><a href="elevi.html">Elevi</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="orar.html">Orar</a>
+        <ul class="sub">
+          <li><a href="calendar.html">Calendar școlar</a></li>
+        </ul>
+      </li>
+      <li><a href="evenimente.html">Evenimente</a></li>
+      <li><a href="anunturi.html">Anunțuri</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero small">
+  <div class="hero-inner">
+    <h1>Profesori</h1>
+    <p>Echipa noastră de cadre didactice dedicate.</p>
+  </div>
+</section>
+
+<main class="profesori-grid">
+
+  <!-- Exemplu profesor -->
+  <div class="prof-card">
+    <img src="images/culea-maria.jpg" alt="Culea Maria">
+    <h3>Culea Maria</h3>
+    <p>Director</p>
+  </div>
+
+  <div class="prof-card">
+    <img src="images/munteanu-nina.jpg" alt="Munteanu Nina">
+    <h3>Munteanu Nina</h3>
+    <p>Director adjunct</p>
+  </div>
+
+  <div class="prof-card">
+    <img src="images/profesor-3.jpg" alt="Profesor 3">
+    <h3>Popescu Ion</h3>
+    <p>Profesor de matematică</p>
+  </div>
+
+  <div class="prof-card">
+    <img src="images/profesor-4.jpg" alt="Profesor 4">
+    <h3>Ionescu Elena</h3>
+    <p>Profesor de limba română</p>
+  </div>
+
+  <!-- poți adăuga câți vrei după acest model -->
+
+</main>
+
+<footer class="site-footer">
+  ©️ 2025 IP Gimnaziul „Ion Luca Caragiale” — Satul Doina, r. Cahul
+</footer>
+</body>
+</html>
